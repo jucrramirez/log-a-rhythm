@@ -1,0 +1,45 @@
+# Contributing
+
+## Quality gate
+
+```bash
+bash scripts/quality.sh
+```
+
+## Versioning
+
+Release versions use **MAJOR.MINOR.PATCH** and must stay aligned across:
+
+- `pyproject.toml` (`project.version`)
+- `uv.lock` (this package’s locked version — run `uv lock` after changing the version)
+- `CHANGELOG.md` (top `## [x.y.z]` section, above `[Unreleased]`)
+- `src/logarhythm/__init__.py` (`__version__`)
+
+Verify locally:
+
+```bash
+bash ci/release.sh check-consistency
+```
+
+### Branches
+
+- `develop` — integration branch; feature and Dependabot pull requests target it.
+- `main` — protected release branch; merge via pull request with the `quality` CI check passing.
+
+`scripts/bootstrap.sh` attempts this automatically after `copier copy`, including creating a public GitHub repository and pushing `main` when missing; you can also run `bash scripts/setup-github.sh <github-repo-url-or-owner/repo>` once per repository to create `develop` and protect `main` (GitHub Free requires a public repository; private repositories are skipped).
+
+### Pull requests
+
+Bump `project.version` and add a `## [x.y.z]` section to `CHANGELOG.md` for user-visible changes. CI runs:
+
+```bash
+bash ci/release.sh check-bump origin/<base-branch>
+```
+
+The new version must be **greater than** the version on the merge base (tags must not already exist for that version).
+
+### Releases
+
+Push a `v*` tag after merging. The release workflow runs `check-consistency` and `scripts/quality.sh`.
+
+If `github_repository` was not set at `copier copy`, add Keep a Changelog comparison links at the bottom of `CHANGELOG.md` (see [Keep a Changelog](https://keepachangelog.com/en/1.1.0/#how)).
