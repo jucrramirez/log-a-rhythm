@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI look and colour sample</title>
+<style>
+body{margin:0 auto;max-width:76rem;padding:2rem 1rem;background:#0f0f11;color:#dcdce0;font:15px/1.5 system-ui,sans-serif}
+nav a{color:#29b8db;margin-right:1rem} h2{margin:2.5rem 0 .25rem} h3{font-size:.95rem;margin:1rem 0 .25rem;color:#a0a0a8}
+p{margin:.25rem 0 .75rem;color:#a0a0a8}
+pre{background:#18181b;color:#dcdce0;padding:1rem;border:1px solid #33333a;border-radius:8px;overflow-x:auto;font:13px/1.35 'JetBrains Mono','Cascadia Code','DejaVu Sans Mono',Menlo,monospace}
+table{border-collapse:collapse;display:inline-table;vertical-align:top;margin:0 2rem 1rem 0} td{padding:.2rem .75rem;border-bottom:1px solid #26262b}
+.chip{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.5rem}
+</style></head><body>
+<h1>CLI look and colour sample</h1>
+<p>Sample of the generic module's screens with made-up data (program <code>mytool</code>, items <code>job-001</code>…). Colours are named ANSI colours, so each terminal shows its own shades; this page uses one dark palette. Report screens are drawn by Rich; prompts and help are a hand-drawn likeness.</p>
+<nav><a href="#s0">Menu</a><a href="#s1">Questions</a><a href="#s2">Checklist</a><a href="#s3">Run plan</a><a href="#s4">Live dashboard</a><a href="#s5">Progress outside a run</a><a href="#s6">Plain lines</a><a href="#s7">Summary</a><a href="#s8">Single item</a><a href="#s9">Listing</a><a href="#s10">Help and errors</a><a href="#s11">Logs</a></nav>
+<h2>Colours and marks</h2>
+<table><tr><td><span class="chip" style="background:#808088"></span>muted</td><td>labels, headers, hints, queued</td></tr><tr><td><span class="chip" style="background:#29b8db"></span>identity</td><td>input root, answers, highlighted choice</td></tr><tr><td><span class="chip" style="background:#dcdce0"></span>section</td><td>section titles, questions (bold)</td></tr><tr><td><span class="chip" style="background:#23d18b"></span>success</td><td>finished, ticked</td></tr><tr><td><span class="chip" style="background:#e5c046"></span>active / attention</td><td>running, prompt mark, warnings</td></tr><tr><td><span class="chip" style="background:#f14c4c"></span>failure</td><td>failures</td></tr><tr><td><span class="chip" style="background:#f92672"></span>bar, running</td><td>progress bar (Rich default)</td></tr><tr><td><span class="chip" style="background:#729c1f"></span>bar, finished</td><td>full progress bar (Rich default)</td></tr></table><table><tr><td><code>▶</code></td><td>prompt mark, pointer, running item</td></tr><tr><td><code>✔</code></td><td>finished cleanly</td></tr><tr><td><code>✘</code></td><td>failed stage</td></tr><tr><td><code>!!</code></td><td>failed (red) or needs attention (yellow)</td></tr><tr><td><code>ok</code></td><td>clean, narrow layout</td></tr><tr><td><code>--</code></td><td>skipped item in a listing</td></tr><tr><td><code>● ○</code></td><td>ticked, not ticked</td></tr><tr><td><code>⠋</code></td><td>spinner</td></tr><tr><td><code>·</code></td><td>separator</td></tr><tr><td><code>…</code></td><td>truncated</td></tr></table>
+<section id="s0"><h2>Menu</h2><p>Shown with no subcommand, on a local terminal.</p><pre tabindex="0"><span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">▶ </span><span style="font-weight: bold">What do you want to do?</span> <span style="color: #808088; text-decoration-color: #808088">(Use arrow keys)</span>
+ <span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">▶ </span><span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">Run items: choose which ones and where the result goes.</span>
+   List the items found under the input root.
+   Quit</pre></section><section id="s1"><h2>Questions</h2><p>Hint dim above, question bold, answer cyan. Destructive choices default to No.</p><pre tabindex="0"><span style="color: #808088; text-decoration-color: #808088">  The folder that holds the items to process.</span>
+<span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">▶ </span><span style="font-weight: bold">Input root</span> <span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">/data/input</span>
+<span style="color: #808088; text-decoration-color: #808088">  Results are written here, one folder per item.</span>
+<span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">▶ </span><span style="font-weight: bold">Output root</span> <span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">/data/output</span>
+<span style="color: #808088; text-decoration-color: #808088">  Units processed in parallel within one item. 1 is safe.</span>
+<span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">▶ </span><span style="font-weight: bold">Workers</span> <span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">4</span>
+<span style="color: #808088; text-decoration-color: #808088">  No appends to what already exists.</span>
+<span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">▶ </span><span style="font-weight: bold">Clear the output first?</span> <span style="color: #808088; text-decoration-color: #808088">(y/N)</span></pre></section><section id="s2"><h2>Checklist</h2><p>Pointer yellow, highlighted row cyan, ticked rows green.</p><pre tabindex="0"><span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">▶ </span><span style="font-weight: bold">Which items?</span> <span style="color: #808088; text-decoration-color: #808088">(space toggles, type to filter)</span>
+   ○ All items
+ <span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">▶ </span><span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">● job-001  (January batch)</span>
+   <span style="color: #23d18b; text-decoration-color: #23d18b">● job-002  (February batch)</span>
+   ○ job-003  (March batch)
+   ○ job-004  (April batch)</pre></section><section id="s3"><h2>Run plan</h2><p>Printed after the questions; the last lines repeat the run.</p><pre tabindex="0"><span style="color: #808088; text-decoration-color: #808088">Input        </span><span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">/data/input </span>
+<span style="color: #808088; text-decoration-color: #808088">Source       </span>files       
+<span style="color: #808088; text-decoration-color: #808088">Output       </span>/data/output
+<span style="color: #808088; text-decoration-color: #808088">Items        </span>2           
+<span style="color: #808088; text-decoration-color: #808088">Workers      </span>4           
+<span style="color: #808088; text-decoration-color: #808088">Resume       </span>on          
+<span style="color: #808088; text-decoration-color: #808088">Command      </span>mytool run --root /data/input --source files --out /data/output \
+             --workers 4 --all --only job-001 --only job-002</pre></section><section id="s4"><h2>Live dashboard</h2><p>Redrawn in place while running. Spinners and bars animate in a real terminal.</p><pre tabindex="0"><span style="color: #808088; text-decoration-color: #808088">Input        </span><span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">/data/input </span>
+<span style="color: #808088; text-decoration-color: #808088">Output       </span>/data/output
+<span style="color: #808088; text-decoration-color: #808088">Items        </span>12          
+Overall    <span style="color: #f92672; text-decoration-color: #f92672">━━━━━━━━━━━━━</span><span style="color: #3a3a3a; text-decoration-color: #3a3a3a">╺━━━━━━━━━━━━━━━━━━</span>          
+           <span style="color: #808088; text-decoration-color: #808088">5/12 · 42% · elapsed 18m 04s · ETA 24m 10s</span>
+
+<span style="font-weight: bold">Done</span>
+    <span style="color: #808088; text-decoration-color: #808088">NAME                      </span>  <span style="color: #808088; text-decoration-color: #808088">   DONE</span>  <span style="color: #808088; text-decoration-color: #808088"> FAILED</span>  <span style="color: #808088; text-decoration-color: #808088">   TIME</span>  <span style="color: #808088; text-decoration-color: #808088">WARNINGS</span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  job-001                       1,204        0   372.0s  <span style="color: #e5c046; text-decoration-color: #e5c046">        </span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  job-002                         986        0   298.4s  <span style="color: #e5c046; text-decoration-color: #e5c046">        </span>
+<span style="color: #e5c046; text-decoration-color: #e5c046">!!</span>  job-003                       1,510  <span style="color: #f14c4c; text-decoration-color: #f14c4c">     12</span>   441.7s  <span style="color: #e5c046; text-decoration-color: #e5c046">       3</span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  job-004                         402        0   118.2s  <span style="color: #e5c046; text-decoration-color: #e5c046">        </span>
+<span style="color: #f14c4c; text-decoration-color: #f14c4c">!!</span>  job-005                           0        0     4.1s  <span style="color: #e5c046; text-decoration-color: #e5c046">       1</span>
+
+<span style="font-weight: bold">Running</span>
+<span style="color: #e5c046; text-decoration-color: #e5c046">▶ </span>  <span style="font-weight: bold">job-006                   </span>                                                  
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  Load                                                          <span style="color: #808088; text-decoration-color: #808088">0.4s          </span>
+<span style="color: #f14c4c; text-decoration-color: #f14c4c">✘ </span>  <span style="color: #f14c4c; text-decoration-color: #f14c4c">Check references          </span>                                    <span style="color: #f14c4c; text-decoration-color: #f14c4c">2.3s          </span>
+<span style="color: #e5c046; text-decoration-color: #e5c046">⠋ </span>  Transform                   <span style="color: #f92672; text-decoration-color: #f92672">━━━━━━━━━━━━━━━━━━</span><span style="color: #3a3a3a; text-decoration-color: #3a3a3a">╺━━━━━━━━━━━━━</span>  <span style="color: #808088; text-decoration-color: #808088">612/1,071  57%</span>
+<span style="color: #e5c046; text-decoration-color: #e5c046">⠋ </span>  Write index                                                   <span style="color: #808088; text-decoration-color: #808088">running       </span>
+
+<span style="color: #808088; text-decoration-color: #808088">Queued  6 waiting</span></pre></section><section id="s5"><h2>Progress outside a run</h2><p>A Rich bar for a command with no dashboard.</p><pre tabindex="0"><span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">OK  </span>  Load                        <span style="color: #729c1f; text-decoration-color: #729c1f">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>  1,204/1,204  100%  <span style="color: #808088; text-decoration-color: #808088">  0.4s</span>
+<span style="color: #e5c046; text-decoration-color: #e5c046">... </span>  Transform                   <span style="color: #f92672; text-decoration-color: #f92672">━━━━━━━━━━━━━━━━━━</span><span style="color: #3a3a3a; text-decoration-color: #3a3a3a">╺━━━━━━━━━━━━━</span>    612/1,071   57%  <span style="color: #808088; text-decoration-color: #808088"> 42.1s</span>
+<span style="color: #f14c4c; text-decoration-color: #f14c4c">FAIL</span>  Write index                 <span style="color: #f92672; text-decoration-color: #f92672">━━━━━━━━━╸</span><span style="color: #3a3a3a; text-decoration-color: #3a3a3a">━━━━━━━━━━━━━━━━━━━━━━</span>         3/10   30%  <span style="color: #808088; text-decoration-color: #808088">  2.3s</span></pre></section><section id="s6"><h2>Plain lines</h2><p>Used when output is redirected or --output plain is given.</p><pre tabindex="0">2026-01-15T09:30:00+00:00 INFO  item 1/12 start job-001
+2026-01-15T09:30:00+00:00 INFO  stage    Load                     start
+2026-01-15T09:30:01+00:00 INFO  stage    Load                     ok 0.4s
+2026-01-15T09:30:01+00:00 INFO  stage    Transform                start
+2026-01-15T09:30:06+00:00 INFO  stage    Transform                400/1204 33.2%
+2026-01-15T09:30:31+00:00 INFO  item 1/12 ok job-001 1204 done 0 failed 31.0s
+2026-01-15T09:30:35+00:00 <span style="color: #f14c4c; text-decoration-color: #f14c4c">ERROR</span> item 2/12 failed job-002 0 done 0 failed 4.1s</pre></section><section id="s7"><h2>Summary</h2><p>Wide layout, and the plain layout used below 100 columns.</p><h3>120 columns</h3><pre tabindex="0"><span style="color: #808088; text-decoration-color: #808088">Input        </span><span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">/data/input        </span>
+<span style="color: #808088; text-decoration-color: #808088">Started      </span>2026-01-15 09:30:00
+<span style="color: #808088; text-decoration-color: #808088">Output       </span>/data/output       
+<span style="color: #808088; text-decoration-color: #808088">Items        </span>6                  
+
+<span style="font-weight: bold">Items</span>
+    <span style="color: #808088; text-decoration-color: #808088">NAME                      </span>  <span style="color: #808088; text-decoration-color: #808088">  UNITS</span>  <span style="color: #808088; text-decoration-color: #808088">   DONE</span>  <span style="color: #808088; text-decoration-color: #808088"> FAILED</span>  <span style="color: #808088; text-decoration-color: #808088"> STAGES</span>  <span style="color: #808088; text-decoration-color: #808088">   TIME</span>  <span style="color: #808088; text-decoration-color: #808088">DETAIL                              </span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  job-001                       1,204    1,204        0      4/4   372.0s  <span style="color: #808088; text-decoration-color: #808088">records=1204 links=401              </span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  job-002                         986      986        0      4/4   298.4s  <span style="color: #808088; text-decoration-color: #808088">records=986 links=328               </span>
+<span style="color: #e5c046; text-decoration-color: #e5c046">!!</span>  job-003                       1,510    1,498  <span style="color: #f14c4c; text-decoration-color: #f14c4c">     12</span>      3/4   441.7s  <span style="color: #808088; text-decoration-color: #808088">records=1498 (index incomplete)     </span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  job-004                         402      402        0      4/4   118.2s  <span style="color: #808088; text-decoration-color: #808088">records=402 links=134               </span>
+<span style="color: #f14c4c; text-decoration-color: #f14c4c">!!</span>  job-005                         640        0        0              4.1s  <span style="color: #808088; text-decoration-color: #808088">ValueError: unreadable header in [p…</span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  job-006                       1,071    1,071        0      4/4   325.9s  <span style="color: #808088; text-decoration-color: #808088">records=1071 links=357              </span>
+
+<span style="font-weight: bold">Totals</span>
+Complete                4/6
+Failed items              1
+Found units           5,813
+Done units            5,161
+Failed units      <span style="color: #f14c4c; text-decoration-color: #f14c4c">       12</span>
+  <span style="color: #7a7a7d; text-decoration-color: #7a7a7d">info</span>    notes.txt: not a supported item
+
+<span style="color: #e5c046; text-decoration-color: #e5c046; font-weight: bold">Problems</span>
+  <span style="color: #e5c046; text-decoration-color: #e5c046">skipped</span> job-007.zip: archive is incomplete
+  <span style="color: #e5c046; text-decoration-color: #e5c046">stage   </span> job-003 Write index: skipped, no output was produced
+  <span style="color: #e5c046; text-decoration-color: #e5c046">result  </span> job-003 Records: 12 units failed
+  <span style="color: #e5c046; text-decoration-color: #e5c046">warning </span> job-003 reader: 3 links point to nothing
+  <span style="color: #f14c4c; text-decoration-color: #f14c4c">item    </span> job-005: ValueError: unreadable header in [part 2]
+  <span style="color: #f14c4c; text-decoration-color: #f14c4c">error   </span> job-005 reader: header could not be decoded
+
+Completed in <span style="font-weight: bold">1560.3s</span>
+/data/output</pre><h3>Below 100 columns</h3><pre tabindex="0">
+Input:        /data/input
+Started:      2026-01-15 09:30:00
+Output:       /data/output
+Items:        6
+
+Items
+  ok job-001       1,204  1,204    0  4/4  372.0s
+  ok job-002         986    986    0  4/4  298.4s
+  !! job-003       1,510  1,498   12  3/4  441.7s
+  ok job-004         402    402    0  4/4  118.2s
+  !! job-005         640      0    0         4.1s
+  ok job-006       1,071  1,071    0  4/4  325.9s
+
+Totals
+  Complete                4/6
+  Failed items            1
+  Found units           5,813
+  Done units            5,161
+  Failed units             12
+
+Problems
+  item     job-005: ValueError: unreadable header in [part 2]
+  ...
+
+Completed in 1560.3s
+/data/output</pre></section><section id="s8"><h2>Single item</h2><p>A command that runs one item.</p><pre tabindex="0"><span style="color: #808088; text-decoration-color: #808088">Input        </span><span style="color: #29b8db; text-decoration-color: #29b8db; font-weight: bold">/data/input/january </span>
+<span style="color: #808088; text-decoration-color: #808088">Started      </span>2026-01-15 09:30:00 
+<span style="color: #808088; text-decoration-color: #808088">Output       </span>/data/output/job-001
+
+<span style="font-weight: bold">Stages</span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  Load                           0.4s  <span style="color: #808088; text-decoration-color: #808088">1,204 units</span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  Transform                     29.8s  <span style="color: #808088; text-decoration-color: #808088">1,204 units</span>
+<span style="color: #23d18b; text-decoration-color: #23d18b; font-weight: bold">✔ </span>  Write index                    0.8s  <span style="color: #808088; text-decoration-color: #808088">           </span>
+
+<span style="font-weight: bold">Results</span>
+<span style="color: #808088; text-decoration-color: #808088">Records      </span>1,204
+<span style="color: #808088; text-decoration-color: #808088">Links        </span>401  
+
+Completed in <span style="font-weight: bold">31.0s</span>
+/data/output/job-001</pre></section><section id="s9"><h2>Listing</h2><p>--list runs nothing.</p><pre tabindex="0">3 items under /data/input
+
+  job-001 /data/input/january
+  job-002 /data/input/february
+  --  /data/input/job-007.zip: archive is incomplete</pre></section><section id="s10"><h2>Help and errors</h2><p>Plain text in every output mode.</p><h3>--help (shortened)</h3><pre tabindex="0">usage: mytool run [-h] [--root ROOT] [--out OUT] --source {files} [--all]
+                  [--only TEXT] [--limit N] [--list] [--workers N] [--no-resume]
+
+options:
+  -h, --help       show this help message and exit
+
+input:
+  --root ROOT      Folder that holds the items.
+
+execution:
+  --workers N      Units processed in parallel (default 1; MYTOOL_WORKERS).
+  --no-resume      Run complete items again (default on; MYTOOL_RESUME).</pre><h3>Errors and warnings</h3><pre tabindex="0">usage: mytool run [-h] [--root ROOT] [--out OUT] --source {files} [--all]
+mytool run: error: argument --workers: value must be at least 1
+
+no item was selected; tick &quot;All items&quot; or one or more items
+
+MYTOOL_WORKERZ is not a recognised setting and was ignored (check the spelling)</pre></section><section id="s11"><h2>Logs</h2><p>Console renderer locally, JSON in production or with --output json.</p><h3>Local</h3><pre tabindex="0"><span style="color: #7a7a7d; text-decoration-color: #7a7a7d">2026-01-15T09:30:00Z </span>[<span style="color: #23d18b; text-decoration-color: #23d18b">info     </span>] <span style="font-weight: bold">Runtime settings: workers=4 (flag), resume=on (default)</span>
+<span style="color: #7a7a7d; text-decoration-color: #7a7a7d">2026-01-15T09:30:04Z </span>[<span style="color: #e5c046; text-decoration-color: #e5c046">warning  </span>] <span style="font-weight: bold">3 links point to nothing</span>       <span style="color: #29b8db; text-decoration-color: #29b8db">item</span>=<span style="color: #d670d6; text-decoration-color: #d670d6">job-003</span></pre><h3>JSON</h3><pre tabindex="0">{&quot;event&quot;: &quot;mytool.started&quot;, &quot;items&quot;: 12, &quot;workers&quot;: 4, &quot;level&quot;: &quot;info&quot;, &quot;timestamp&quot;: &quot;2026-01-15T09:30:00Z&quot;}
+{&quot;event&quot;: &quot;mytool.item.finished&quot;, &quot;key&quot;: &quot;job-001&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;done_units&quot;: 1204, &quot;elapsed_seconds&quot;: 31.0, &quot;level&quot;: &quot;info&quot;}</pre></section>
+</body></html>
